@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=ru.kotdath.goserver
+Exec=/usr/bin/ru.kotdath.goserver
+Name=GoServer
+Name[ru]=GoServer
+
+[X-Application]
+Permissions=Internet
+OrganizationName=ru.kotdath
+ApplicationName=goserver
+ExecDBus=/usr/bin/ru.kotdath.goserver

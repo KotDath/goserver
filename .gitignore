@@ -1,0 +1,19 @@
+# Qt/Aurora build artifacts
+build/
+CMakeLists.txt.user
+*.user
+
+# Go module cache
+go.sum
+vendor/
+
+# Go build artifacts
+goserver-bin
+*.exe
+
+# Qt Creator
+cmake-build-debug/
+
+# Deployment
+RPMS/
+deploy/
