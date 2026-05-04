@@ -48,13 +48,15 @@ set(GO_SERVER_BINARY "goserver-bin")
 set(GO_SERVER_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/server")
 set(GO_SERVER_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${GO_SERVER_BINARY}")
 
+file(GLOB_RECURSE GoSourceFiles "${GO_SERVER_SOURCE_DIR}/*.go")
+
 add_custom_command(
     OUTPUT ${GO_SERVER_OUTPUT}
     COMMAND ${GO_EXECUTABLE} build -o ${GO_SERVER_OUTPUT} .
     WORKING_DIRECTORY ${GO_SERVER_SOURCE_DIR}
     DEPENDS
         ${GO_SERVER_SOURCE_DIR}/go.mod
-        ${GO_SERVER_SOURCE_DIR}/main.go
+        ${GoSourceFiles}
     COMMENT "Building Go server"
 )
 
@@ -88,13 +90,14 @@ install(FILES ${PROJECT_NAME}.desktop
 
 # Get the other files reachable from the project tree in Qt Creator
 file(GLOB_RECURSE IconFiles "icons" "*.png")
-set(RESOURCE_FILES ${IconFiles})
+file(GLOB_RECURSE GoFiles "server/*.go" "server/go.mod")
+file(GLOB_RECURSE QmlFiles "qml/*.qml")
 
 add_custom_target(distfiles
     SOURCES
         conanfile.py
-        server/go.mod
-        server/main.go
+        ${GoFiles}
+        ${QmlFiles}
         ${PROJECT_NAME}.desktop
         rpm/${PROJECT_NAME}.spec
         rpm/${PROJECT_NAME}.changes.in
