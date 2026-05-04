@@ -5,7 +5,9 @@ CMakeLists.txt.user
 
 # Go module cache
 go.sum
+server/go.sum
 vendor/
+server/vendor/
 
 # Go build artifacts
 goserver-bin

@@ -45,15 +45,15 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 find_program(GO_EXECUTABLE go REQUIRED)
 
 set(GO_SERVER_BINARY "goserver-bin")
-set(GO_SERVER_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(GO_SERVER_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/server")
 set(GO_SERVER_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${GO_SERVER_BINARY}")
-set(GO_MOD_DOWNLOAD_STAMP "${CMAKE_CURRENT_BINARY_DIR}/go-mod-download.stamp")
 
 add_custom_command(
     OUTPUT ${GO_SERVER_OUTPUT}
     COMMAND ${GO_EXECUTABLE} build -o ${GO_SERVER_OUTPUT} .
     WORKING_DIRECTORY ${GO_SERVER_SOURCE_DIR}
     DEPENDS
+        ${GO_SERVER_SOURCE_DIR}/go.mod
         ${GO_SERVER_SOURCE_DIR}/main.go
     COMMENT "Building Go server"
 )
@@ -93,7 +93,8 @@ set(RESOURCE_FILES ${IconFiles})
 add_custom_target(distfiles
     SOURCES
         conanfile.py
-        main.go
+        server/go.mod
+        server/main.go
         ${PROJECT_NAME}.desktop
         rpm/${PROJECT_NAME}.spec
         rpm/${PROJECT_NAME}.changes.in
