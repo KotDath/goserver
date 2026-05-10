@@ -38,7 +38,7 @@ fi
 %files
 %defattr(-,root,root,-)
 %{_bindir}/%{name}
-%{_datadir}/%{name}/bin/goserver-bin
+%{_libexecdir}/%{name}/goserver-bin
 %defattr(644,root,root,-)
 %{_datadir}/%{name}/qml
 %{_datadir}/%{name}/translations

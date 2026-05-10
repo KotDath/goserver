@@ -15,8 +15,8 @@ int main(int argc, char *argv[])
     serverProcess->setProcessChannelMode(QProcess::MergedChannels);
 
     QStringList possiblePaths;
-    possiblePaths << QStringLiteral("/usr/share/ru.kotdath.goserver/bin/goserver-bin");
-    possiblePaths << QDir(QCoreApplication::applicationDirPath()).absoluteFilePath(QStringLiteral("../share/ru.kotdath.goserver/bin/goserver-bin"));
+    possiblePaths << QStringLiteral("/usr/libexec/ru.kotdath.goserver/goserver-bin");
+    possiblePaths << QDir(QCoreApplication::applicationDirPath()).absoluteFilePath(QStringLiteral("../libexec/ru.kotdath.goserver/goserver-bin"));
 
     QString serverPath;
     for (const QString &path : possiblePaths) {
