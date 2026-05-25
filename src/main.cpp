@@ -1,9 +1,11 @@
 #include <QtQuick>
 #include <auroraapp.h>
 #include <QProcess>
+#include <QProcessEnvironment>
 #include <QDir>
 #include <QQmlContext>
 #include <QFile>
+#include <QFileInfo>
 
 int main(int argc, char *argv[])
 {
@@ -28,6 +30,15 @@ int main(int argc, char *argv[])
 
     if (!serverPath.isEmpty()) {
         serverProcess->setProgram(serverPath);
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        const QString baseDir = QDir(QFileInfo(serverPath).absolutePath()).absoluteFilePath(QStringLiteral("../.."));
+        env.insert(QStringLiteral("LLAMA_SERVER_PATH"),
+                   QDir(baseDir).absoluteFilePath(QStringLiteral("libexec/ru.kotdath.goserver/llama-server")));
+        env.insert(QStringLiteral("LOCAL_MODELS_DIR"),
+                   QDir(baseDir).absoluteFilePath(QStringLiteral("share/ru.kotdath.goserver/models")));
+        env.insert(QStringLiteral("LOCAL_LLM_LIBRARY_PATH"),
+                   QDir(baseDir).absoluteFilePath(QStringLiteral("share/ru.kotdath.goserver/lib")));
+        serverProcess->setProcessEnvironment(env);
         serverProcess->start();
         if (!serverProcess->waitForStarted(5000)) {
             qWarning() << "Failed to start Go server:" << serverProcess->errorString();

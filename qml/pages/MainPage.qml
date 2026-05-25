@@ -28,7 +28,12 @@ Page {
         active: true
 
         onTextMessageReceived: {
-            responseText = message
+            try {
+                var msg = JSON.parse(message)
+                responseText = msg.content || message
+            } catch (err) {
+                responseText = message
+            }
         }
 
         onStatusChanged: {
@@ -95,9 +100,14 @@ Page {
                 text: qsTr("WebSocket")
                 enabled: socket.status === WebSocket.Open
                 onClicked: {
-                    var message = JSON.stringify({ message: inputField.text })
+                    var message = JSON.stringify({ type: "echo", content: inputField.text })
                     socket.sendTextMessage(message)
                 }
+            }
+
+            Button {
+                text: qsTr("Chat")
+                onClicked: pageStack.push(Qt.resolvedUrl("ChatPage.qml"))
             }
         }
 

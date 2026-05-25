@@ -1,11 +1,10 @@
 # Qt/Aurora build artifacts
 build/
 CMakeLists.txt.user
+CMakeLists.txt.user*
 *.user
 
 # Go module cache
-go.sum
-server/go.sum
 vendor/
 server/vendor/
 
